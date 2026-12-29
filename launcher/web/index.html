@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-coremp'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Core Multiplayer</title>
+<style>@STYLE@</style>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h16m-16 6h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.7A8.5 8.5 0 1 1 8.3 4a8.5 8.5 0 0 0 11.7 11.7Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 4v5h-5M4 20v-5h5M5 9a8 8 0 0 1 13.5-3L20 9M4 15l1.5 3A8 8 0 0 0 19 15"/></symbol>
+  <symbol id="i-min" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="i-max" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8Z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-8 8m6 0v6H5V7h6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 15a2 2 0 0 1-2 2H9l-5 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2Z"/><path d="M8 9h8m-8 4h5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6m-5-6h11"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="6" rx="2"/><rect x="3" y="13" width="18" height="6" rx="2"/><path d="M7 8h.01M7 16h.01"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+</svg>
+<header class="titlebar">
+  <div id="drag-region" class="app-title"><div class="brand-lockup" role="img" aria-label="Core Multiplayer"></div></div>
+  <div class="title-actions">
+    <button type="button" id="theme-toggle" data-tip="Switch to light mode" aria-label="Switch to light mode">
+      <svg class="sun"><use href="#i-sun"/></svg><svg class="moon"><use href="#i-moon"/></svg>
+    </button>
+    <button type="button" id="settings-open" data-tip="Settings" aria-label="Settings"><svg><use href="#i-settings"/></svg></button>
+  </div>
+  <div class="window-controls">
+    <button type="button" data-window="minimize" data-tip="Minimize" aria-label="Minimize"><svg><use href="#i-min"/></svg></button>
+    <button type="button" data-window="maximize" data-tip="Maximize or restore" aria-label="Maximize or restore"><svg><use href="#i-max"/></svg></button>
+    <button type="button" class="close" data-window="close" data-tip="Close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+  </div>
+</header>
+
+<div class="toolbar">
+  <nav class="tabs" aria-label="Server lists">
+    <button type="button" data-page="favorites" aria-current="page"><svg><use href="#i-star"/></svg><span>Favorites</span></button>
+    <button type="button" data-page="internet"><svg><use href="#i-globe"/></svg><span>Internet</span></button>
+    <button type="button" data-page="recent"><svg><use href="#i-clock"/></svg><span>Recent</span></button>
+  </nav>
+  <label class="search"><svg><use href="#i-search"/></svg><input id="search" type="search" autocomplete="off" aria-label="Search servers" placeholder="Search by name, mode or language"></label>
+  <button type="button" class="icon-button" id="add" data-tip="Add server" aria-label="Add server"><svg><use href="#i-plus"/></svg></button>
+  <button type="button" class="icon-button" id="refresh" data-tip="Refresh servers" aria-label="Refresh servers"><svg><use href="#i-refresh"/></svg></button>
+</div>
+
+<div class="workspace">
+  <main class="browser" id="browser">
+    <section class="table" aria-label="Servers">
+      <div class="columns table-heading" aria-hidden="true"><span>Server</span><span>Players</span><span>Ping</span><span class="mode-column">Mode</span><span class="language-column">Language</span><span>Version</span></div>
+      <div id="server-scroll" class="server-scroll" tabindex="0" role="listbox" aria-label="Server results">
+        <div id="server-track"><div id="server-rows"></div></div>
+      </div>
+      <div id="empty" class="empty"><svg><use href="#i-server"/></svg><div id="empty-text">Loading favorites…</div></div>
+    </section>
+    <footer id="list-status" class="list-status" role="status"></footer>
+  </main>
+
+  <aside id="detail" class="details" aria-label="Server details">
+    <button type="button" id="back" class="subtle"><svg><use href="#i-back"/></svg> Servers</button>
+    <div class="banner">
+      <div class="banner-brand">
+        <div id="banner-lockup" class="brand-lockup" role="img" aria-label="Core Multiplayer"></div>
+        <img id="brand-logo" class="server-logo" alt="" hidden>
+        <div id="brand-server" hidden><strong id="brand-name"></strong><small id="brand-note"></small></div>
+      </div>
+      <img id="banner-image" class="banner-image" alt="" hidden>
+    </div>
+    <div id="detail-empty" class="detail-empty">Select a server to see its details.</div>
+    <div id="detail-content" class="detail-content" hidden>
+      <div class="server-summary">
+        <div class="server-heading">
+          <div><h2 id="server-name"></h2><span id="server-address" class="address"></span></div>
+          <button type="button" id="favorite" class="icon-button" aria-label="Add to favorites" data-tip="Add to favorites"><svg><use href="#i-star"/></svg></button>
+        </div>
+        <p id="server-stats"></p><p id="server-mode" class="muted"></p>
+        <div id="server-tags" class="tags" hidden></div>
+        <div class="links" id="server-links" hidden>
+          <button type="button" id="discord" class="subtle"><svg><use href="#i-chat"/></svg> Discord</button>
+          <button type="button" id="website" class="subtle"><svg><use href="#i-link"/></svg> Website</button>
+        </div>
+      </div>
+      <div class="detail-lists">
+        <div class="form-field">
+          <label id="server-client-label">Client version</label>
+          <div class="picker" id="server-client" aria-labelledby="server-client-label"></div>
+        </div>
+        <section>
+          <h3>Players</h3>
+          <div class="info-list" id="player-list" tabindex="0"></div>
+        </section>
+        <details id="rules" class="rules">
+          <summary>Rules <svg><use href="#i-chevron"/></svg></summary>
+          <div class="info-list" id="rule-list" tabindex="0"></div>
+        </details>
+      </div>
+    </div>
+    <footer class="detail-footer"><button id="play" class="primary" type="button" disabled><svg><use href="#i-play"/></svg> <span>Play</span></button></footer>
+  </aside>
+
+  </div>
+
+<dialog id="settings" class="settings" aria-labelledby="settings-title">
+  <div class="settings-heading">
+    <h2 id="settings-title">Settings</h2>
+    <button type="button" data-dismiss class="icon-button" aria-label="Close settings"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <div class="settings-body">
+    <form id="settings-form" class="settings-card">
+      <h2>Game</h2>
+      <label class="form-field">Nickname<input id="nickname" maxlength="24" required autocomplete="off"></label>
+      <label class="form-field" for="folder">GTA San Andreas folder</label>
+      <div class="folder-row"><input id="folder" maxlength="32767" autocomplete="off"><button type="button" class="subtle" id="browse-folder">Browse</button></div>
+      <div class="form-field"><label id="default-client-label">Default client version</label><div class="picker" id="default-client" aria-labelledby="default-client-label"></div></div>
+      <p id="client-status" class="client-status" role="status">Checking samp.dll in GTA folder…</p>
+      <label class="check-field"><input id="splash-branding" type="checkbox" checked>CoreMP splash &amp; text</label>
+      <label class="check-field"><input id="chat-enabled" type="checkbox" checked>CoreMP chat extras</label>
+      <div id="chat-options" class="chat-options" role="group" aria-label="Chat appearance">
+        <p class="client-status">Click the smiley next to chat or press Tab while typing. Click an emoji or use the arrow keys and Enter.</p>
+        <label class="check-field"><input id="chat-typing-background" type="checkbox" checked>Background while typing</label>
+        <label class="check-field"><input id="chat-timestamps" type="checkbox">Timestamps</label>
+      </div>
+      <button type="submit" class="primary save-button" id="save">Save settings</button>
+    </form>
+    <section class="settings-card"><h2>Clients</h2>
+      <p id="clients-summary" class="client-status">Checking installed clients…</p>
+      <button type="button" class="subtle save-button" id="clients-open">Manage clients</button>
+    </section>
+    <form id="manifest-form" class="settings-card"><h2>Advanced</h2>
+      <label class="form-field" for="manifest-url">Client manifest URL</label>
+      <div class="folder-row"><input id="manifest-url" type="url" maxlength="2048" autocomplete="off" spellcheck="false" placeholder="https://"><button type="submit" class="subtle" id="manifest-save">Save</button></div>
+    </form>
+    <section class="settings-card"><h2>Appearance</h2><div class="themes" role="group" aria-label="Theme">
+      <button type="button" data-theme-choice="dark">Dark</button><button type="button" data-theme-choice="light">Light</button>
+      <button type="button" data-theme-choice="system">System</button>
+    </div></section>
+    <section class="settings-card about"><h2>About</h2><p>Core Multiplayer <span id="version">@VERSION@</span></p></section>
+    <p id="settings-notice" class="settings-notice" role="status" hidden></p>
+  </div>
+</dialog>
+
+<dialog id="add-dialog">
+  <form id="add-form">
+    <h2>Add server</h2>
+    <label class="form-field">IPv4 address and port<input id="add-address" placeholder="192.168.1.10:7777" maxlength="32" required autocomplete="off" autofocus></label>
+    <p class="form-error" id="add-error" role="alert" hidden></p>
+    <div class="dialog-actions"><button type="button" data-dismiss class="subtle">Cancel</button><button class="primary" type="submit">Add to favorites</button></div>
+  </form>
+</dialog>
+
+<dialog id="join-dialog">
+  <form id="join-form">
+    <h2 id="join-title">Join server</h2>
+    <p class="muted address" id="join-address"></p>
+    <label class="form-field">Nickname<input id="join-name" maxlength="24" required autocomplete="off" autofocus></label>
+    <label class="form-field" id="join-secret-field" hidden>Server password<input id="join-secret" type="password" maxlength="255" autocomplete="off"></label>
+    <div class="form-field"><label id="join-client-label">Client version</label><div class="picker" id="join-client" aria-labelledby="join-client-label"></div></div>
+    <p class="form-error" id="join-error" role="alert" hidden></p>
+    <div class="dialog-actions"><button type="button" data-dismiss class="subtle">Cancel</button><button class="primary" id="join-button" type="submit">Join</button></div>
+  </form>
+</dialog>
+
+<dialog id="elevate-dialog">
+  <div class="dialog-content">
+    <h2>GTA folder access</h2>
+    <p id="elevate-message"></p>
+    <div class="dialog-actions"><button type="button" data-dismiss class="subtle">Cancel</button><button type="button" class="primary" id="elevate">Restart as administrator</button></div>
+  </div>
+</dialog>
+
+<dialog id="clients-dialog" class="clients">
+  <div class="dialog-content">
+    <h2>Game clients</h2>
+    <p id="clients-intro">Core Multiplayer plays with your own SA-MP 0.3.7-R3 or 0.3.7-R5 client files.</p>
+    <div class="client-list">
+      <div class="client-row"><div><strong>0.3.7-R3</strong><span id="client-r3" class="client-state">Checking…</span></div><button type="button" class="subtle" id="download-r3">Download</button></div>
+      <div class="client-row"><div><strong>0.3.7-R5</strong><span id="client-r5" class="client-state">Checking…</span></div><button type="button" class="subtle" id="download-r5">Download</button></div>
+      <div class="client-row"><div><strong>0.3.DL (CoreMP)</strong><span id="client-dl" class="client-state">Checking…</span></div><button type="button" class="subtle" id="download-dl">Download R3-1</button></div>
+    </div>
+    <button type="button" class="subtle" id="client-import">Import from my SA-MP install</button>
+    <p class="muted client-hint" id="client-folder"></p>
+    <div id="client-progress" class="client-progress" hidden>
+      <div class="progress"><span id="client-bar"></span></div>
+      <p id="client-message" role="status"></p>
+    </div>
+    <div class="dialog-actions"><button type="button" class="subtle" id="client-pause" hidden>Pause</button><button type="button" data-dismiss class="primary" id="clients-done">Done</button></div>
+  </div>
+</dialog>
+
+<div id="tooltip" class="tooltip" role="tooltip"></div>
+<div id="notice" class="notice" role="status" hidden></div>
+<script nonce="coremp">@SCRIPT@</script>
+</body>
+</html>

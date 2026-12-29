@@ -1,0 +1,15 @@
+samp.saa
+sampgui.png
+mouse.png
+gtaweap3.ttf
+sampaux3.ttf
+bass.dll
+d3dx9_25.dll
+SAMP/SAMP.img
+SAMP/SAMPCOL.img
+SAMP/SAMP.ide
+SAMP/SAMP.ipl
+SAMP/samaps.txd
+SAMP/blanktex.txd
+SAMP/custom.img
+SAMP/CUSTOM.ide

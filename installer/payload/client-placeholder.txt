@@ -1,0 +1,1 @@
+Core Multiplayer packaging placeholder. Supply the 32-bit CoreMP client build as samp.dll.

@@ -1,0 +1,7 @@
+build/
+*.o
+*.exe
+!installer/payload/**
+/installer/payload/R3/
+/installer/payload/R5/
+/installer/payload/support-files.nsh
